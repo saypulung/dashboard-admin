@@ -1,5 +1,5 @@
 export default {
-  path: 'info',
-  name: 'Info',
-  component: () => import('../../../views/ProfileInfo.vue'),
+  path: "info",
+  name: "Info",
+  component: () => import("../../../views/ProfileInfo.vue"),
 };

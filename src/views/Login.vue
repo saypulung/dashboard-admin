@@ -1,0 +1,60 @@
+<template>
+  <div class="login-container">
+    <a-card
+      title="Login"
+      class="login-card">
+      <a-form
+        :colon="false"
+        layout="vertical"
+        @submit.prevent="handleLogin">
+        <a-form-item label="Username">
+          <a-input
+            v-model:value="username"
+            placeholder="Enter your username" />
+        </a-form-item>
+        <a-form-item label="Password">
+          <a-input-password
+            v-model:value="password"
+            placeholder="Enter your password"
+          />
+        </a-form-item>
+        <a-form-item>
+          <a-button
+            type="primary"
+            html-type="submit"
+            block>
+            Login
+          </a-button>
+        </a-form-item>
+      </a-form>
+    </a-card>
+  </div>
+</template>
+
+<script setup>
+import { ref } from "vue";
+
+const username = ref("");
+const password = ref("");
+
+function handleLogin() {
+  // Add your login logic here
+  if (username.value && password.value) {
+    // Example: redirect to dashboard
+    window.location.href = "/";
+  }
+}
+</script>
+
+<style scoped>
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f2f5;
+}
+.login-card {
+  width: 350px;
+}
+</style>

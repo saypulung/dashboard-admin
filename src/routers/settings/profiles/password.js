@@ -1,5 +1,5 @@
 export default {
-  path: 'password',
-  name: 'Password',
-  component: () => import('../../../views/Password.vue'),
+  path: "password",
+  name: "Password",
+  component: () => import("../../../views/Password.vue"),
 };

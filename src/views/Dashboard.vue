@@ -7,7 +7,7 @@
 </template>
 
 <script setup>
-import BaseLayout from './BaseLayout.vue';
+import BaseLayout from "./BaseLayout.vue";
 </script>
 
 <style scoped>

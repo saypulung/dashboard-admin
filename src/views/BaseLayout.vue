@@ -13,17 +13,25 @@
           <template v-if="item.children">
             <a-sub-menu :key="item.key">
               <template #title>
-                <span @click.stop="router.push(item.path)">{{ item.label }}</span>
+                <span @click.stop="router.push(item.path)">{{
+                  item.label
+                }}</span>
               </template>
-              <a-menu-item v-if="item.path" :key="item.path">
+              <a-menu-item
+                v-if="item.path"
+                :key="item.path">
                 {{ item.label }}
               </a-menu-item>
-              <a-menu-item v-for="child in item.children" :key="child.path">
+              <a-menu-item
+                v-for="child in item.children"
+                :key="child.path">
                 {{ child.label }}
               </a-menu-item>
             </a-sub-menu>
           </template>
-          <a-menu-item v-else :key="item.path">
+          <a-menu-item
+            v-else
+            :key="item.path">
             {{ item.label }}
           </a-menu-item>
         </template>
@@ -32,7 +40,7 @@
     <a-layout>
       <TopBar />
       <a-layout-content style="margin: 16px">
-        <div style="padding: 24px; background: #fff; min-height: 360px;">
+        <div style="padding: 24px; background: #fff; min-height: 360px">
           <slot />
         </div>
       </a-layout-content>
@@ -41,18 +49,18 @@
 </template>
 
 <script setup>
-import TopBar from '../components/TopBar.vue';
-import { useRouter, useRoute } from 'vue-router';
+import TopBar from "../components/TopBar.vue";
+import { useRouter, useRoute } from "vue-router";
 
 const router = useRouter();
 const route = useRoute();
 
-const generateMenu = (routes, basePath = '') => {
-  return routes.map(route => {
+const generateMenu = (routes, basePath = "") => {
+  return routes.map((route) => {
     // Ensure basePath ends with '/' if not empty and route.path does not start with '/'
     let fullPath = basePath;
-    if (fullPath && !fullPath.endsWith('/')) fullPath += '/';
-    fullPath += route.path.startsWith('/') ? route.path.slice(1) : route.path;
+    if (fullPath && !fullPath.endsWith("/")) fullPath += "/";
+    fullPath += route.path.startsWith("/") ? route.path.slice(1) : route.path;
     // Recursively resolve children
     let children = [];
     if (route.children && route.children.length) {
@@ -70,9 +78,9 @@ const generateMenu = (routes, basePath = '') => {
 const menuItems = generateMenu(router.options.routes);
 
 const getOpenKeys = (path) => {
-  const segments = path.split('/').filter(Boolean);
+  const segments = path.split("/").filter(Boolean);
   if (segments.length > 1) {
-    return ['/' + segments[0]];
+    return ["/" + segments[0]];
   }
   return [];
 };

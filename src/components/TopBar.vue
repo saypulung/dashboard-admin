@@ -1,9 +1,19 @@
 <template>
-  <a-layout-header style="background: #fff; padding: 0; display: flex; justify-content: space-between; align-items: center;">
+  <a-layout-header
+    style="
+      background: #fff;
+      padding: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    "
+  >
     <span>Admin Panel</span>
     <div class="user-account">
       <a-dropdown>
-        <a-avatar style="background-color: #87d068" icon="user" />
+        <a-avatar
+          style="background-color: #87d068"
+          icon="user" />
         <template #overlay>
           <a-menu>
             <a-menu-item key="profile">Profile</a-menu-item>

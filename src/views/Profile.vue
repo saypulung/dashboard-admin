@@ -7,6 +7,6 @@
 </template>
 
 <script setup>
-import BaseLayout from './BaseLayout.vue';
+import BaseLayout from "./BaseLayout.vue";
 // Profile page logic
 </script>
