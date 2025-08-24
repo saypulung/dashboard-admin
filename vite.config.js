@@ -6,12 +6,12 @@ export default defineConfig({
   plugins: [vue()],
   server: {
     proxy: {
-      '/api': {
-        target: 'https://pulung.yangpunya.com',
+      "/api": {
+        target: "https://pulung.yangpunya.com",
         changeOrigin: true,
         secure: true,
         ws: true,
-        rewrite: (path) => path.replace(/^\/api/, ''),
+        rewrite: (path) => path.replace(/^\/api/, ""),
       },
     },
   },

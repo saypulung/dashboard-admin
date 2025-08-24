@@ -1,6 +1,6 @@
-import { defineStore } from 'pinia';
+import { defineStore } from "pinia";
 
-export const useExampleStore = defineStore('example', {
+export const useExampleStore = defineStore("example", {
   state: () => ({
     count: 0,
   }),

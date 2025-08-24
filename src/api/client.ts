@@ -1,16 +1,16 @@
-import axios, { AxiosInstance } from 'axios';
+import axios, { AxiosInstance, AxiosRequestConfig } from "axios";
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 
-console.log(apiBaseUrl);
-
-const client: AxiosInstance = axios.create({
+const axiosOptions: AxiosRequestConfig = {
   baseURL: apiBaseUrl,
   timeout: 10000,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
-});
+};
+
+const client: AxiosInstance = axios.create(axiosOptions);
 
 client.interceptors.request.use(
   (config) => {

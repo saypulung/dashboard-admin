@@ -47,7 +47,6 @@ function handleLogin() {
     }
   }).catch(error => {
     // Handle login error
-    console.error("Login failed:", error);
   });
 }
 </script>
