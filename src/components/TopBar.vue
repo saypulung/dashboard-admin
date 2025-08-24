@@ -25,7 +25,7 @@
   </a-layout-header>
 </template>
 
-<script setup>
+<script setup lang="ts">
 // No script needed for basic topbar
 </script>
 

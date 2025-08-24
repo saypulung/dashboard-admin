@@ -31,18 +31,24 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from "vue";
+import apiClient from "../api/client";
 
 const username = ref("");
 const password = ref("");
 
 function handleLogin() {
-  // Add your login logic here
-  if (username.value && password.value) {
-    // Example: redirect to dashboard
-    window.location.href = "/";
-  }
+  apiClient.get('/security/authentication/login').then(response => {
+    // Handle successful login
+    if (username.value && password.value) {
+      // Example: redirect to dashboard
+      window.location.href = "/";
+    }
+  }).catch(error => {
+    // Handle login error
+    console.error("Login failed:", error);
+  });
 }
 </script>
 
